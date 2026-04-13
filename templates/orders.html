@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Orders | Shaheen Boutique{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <p class="mini-title">My Orders</p>
+        <h1>Order History</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="table-box">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.date }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>₹{{ order.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

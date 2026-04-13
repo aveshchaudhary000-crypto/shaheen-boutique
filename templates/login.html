@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Shaheen Boutique{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-box">
+        <p class="mini-title">Welcome Back</p>
+        <h1>Login</h1>
+
+        <form method="POST" class="form-box auth-form">
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary full-width">Login</button>
+        </form>
+
+        <p class="note-text">Demo page only. Real authentication can be added later.</p>
+    </div>
+</section>
+{% endblock %}

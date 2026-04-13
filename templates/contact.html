@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Shaheen Boutique{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <p class="mini-title">Get In Touch</p>
+        <h1>Contact Us</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="contact-layout">
+        <div class="info-box">
+            <h3>Visit Our Boutique</h3>
+            <p>We help you find elegant festive wear, bridal looks, and boutique styling options.</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> hello@shaheenboutique.com</p>
+            <p><strong>Address:</strong> Main Market Road, Your City</p>
+        </div>
+
+        <form method="POST" class="form-box">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+
+            {% if message_sent %}
+            <p class="success-text">Your message has been sent successfully.</p>
+            {% endif %}
+        </form>
+    </div>
+</section>
+{% endblock %}

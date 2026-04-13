@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | Shaheen Boutique{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <p class="mini-title">Secure Checkout</p>
+        <h1>Complete Your Order</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="checkout-layout">
+        <form method="POST" class="form-box">
+            <h3>Billing Details</h3>
+
+            <div class="form-grid">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="phone" placeholder="Phone Number" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="text" name="city" placeholder="City" required>
+                <input type="text" name="address" placeholder="Full Address" class="full-field" required>
+
+                <select name="payment" class="full-field" required>
+                    <option value="">Select Payment Method</option>
+                    <option>Cash on Delivery</option>
+                    <option>UPI</option>
+                    <option>Card</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Place Order</button>
+        </form>
+
+        <div class="summary-box">
+            <h3>Your Order</h3>
+            {% for item in cart_items %}
+            <div class="summary-row">
+                <span>{{ item.product.name }} × {{ item.qty }}</span>
+                <span>₹{{ item.item_total }}</span>
+            </div>
+            {% endfor %}
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span>₹{{ total }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

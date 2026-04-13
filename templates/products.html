@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} | Shaheen Boutique{% endblock %}
+
+{% block content %}
+<section class="container product-detail page-space">
+    <div class="product-detail-grid">
+        <div class="product-gallery">
+            <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-summary">
+            <span class="mini-title">{{ product.category }}</span>
+            <h1>{{ product.name }}</h1>
+            <div class="rating detail-rating"><i class="fa-solid fa-star"></i> {{ product.rating }} / 5</div>
+            <div class="price-row detail-price">
+                <span class="price">₹{{ product.price }}</span>
+                <span class="old-price">₹{{ product.old_price }}</span>
+            </div>
+            <p class="detail-desc">{{ product.description }}</p>
+
+            <div class="detail-actions">
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary">Add to Cart</a>
+                <a href="{{ url_for('checkout') }}" class="btn btn-outline">Buy Now</a>
+            </div>
+
+            <ul class="detail-points">
+                <li>Premium boutique quality</li>
+                <li>Easy size assistance available</li>
+                <li>Ideal for festive and occasion wear</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container products-section page-space-sm">
+    <div class="section-head">
+        <div>
+            <span class="mini-title">You May Also Like</span>
+            <h2>Related Products</h2>
+        </div>
+    </div>
+
+    <div class="product-grid">
+        {% for item in related %}
+        <div class="product-card">
+            <div class="product-image-wrap">
+                <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.name }}">
+                <span class="product-badge">{{ item.badge }}</span>
+            </div>
+            <div class="product-info">
+                <p class="product-category">{{ item.category }}</p>
+                <h3><a href="{{ url_for('product_detail', product_id=item.id) }}">{{ item.name }}</a></h3>
+                <div class="price-row">
+                    <span class="price">₹{{ item.price }}</span>
+                    <span class="old-price">₹{{ item.old_price }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

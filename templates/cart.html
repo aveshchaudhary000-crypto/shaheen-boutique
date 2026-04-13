@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cart | Shaheen Boutique{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <p class="mini-title">Shopping Bag</p>
+        <h1>Your Cart</h1>
+    </div>
+</section>
+
+<section class="section container">
+    {% if cart_items %}
+    <div class="cart-layout">
+        <div class="cart-list">
+            {% for item in cart_items %}
+            <div class="cart-card">
+                <img src="{{ url_for('static', filename='uploads/' + item.product.image) }}" alt="{{ item.product.name }}">
+                <div>
+                    <h3>{{ item.product.name }}</h3>
+                    <p>{{ item.product.category }}</p>
+                    <p class="price">₹{{ item.product.price }}</p>
+                </div>
+
+                <form action="{{ url_for('update_cart', product_id=item.product.id) }}" method="POST" class="qty-form">
+                    <input type="number" name="qty" min="0" value="{{ item.qty }}">
+                    <button type="submit" class="btn btn-secondary">Update</button>
+                </form>
+
+                <div>
+                    <p><strong>₹{{ item.item_total }}</strong></p>
+                    <a href="{{ url_for('remove_from_cart', product_id=item.product.id) }}" class="remove-link">Remove</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="summary-box">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span>₹{{ total }}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+            <div class="summary-row total-row"><span>Total</span><span>₹{{ total }}</span></div>
+            <a href="{{ url_for('checkout') }}" class="btn btn-primary full-width">Proceed to Checkout</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-box">
+        <h2>Your cart is empty</h2>
+        <p>Add beautiful products to continue shopping.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Continue Shopping</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

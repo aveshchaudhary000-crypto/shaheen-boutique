@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shaheen Boutique{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=99">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="topbar">Free shipping on orders above ₹1999</div>
+
+<header class="site-header">
+    <nav class="navbar container">
+        <a href="{{ url_for('index') }}" class="logo">Shaheen<span>Boutique</span></a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('category', name='Women') }}">Women</a></li>
+            <li><a href="{{ url_for('category', name='Sarees') }}">Sarees</a></li>
+            <li><a href="{{ url_for('category', name='Bridal') }}">Bridal</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <form action="{{ url_for('search') }}" method="GET" class="search-box">
+                <input type="text" name="q" placeholder="Search styles...">
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+            <a href="{{ url_for('cart') }}" class="nav-btn cart-link">Cart <span>{{ cart_count }}</span></a>
+        </div>
+    </nav>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>Shaheen Boutique</h3>
+            <p>Elegant boutique fashion for festive, wedding, and modern ethnic styling.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('orders') }}">Orders</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+
+        <div>
+            <h4>Categories</h4>
+            <a href="{{ url_for('category', name='Women') }}">Women</a>
+            <a href="{{ url_for('category', name='Sarees') }}">Sarees</a>
+            <a href="{{ url_for('category', name='Bridal') }}">Bridal</a>
+        </div>
+
+        <div>
+    <h4>Follow</h4>
+    <div class="social-links">
+        <a href="https://www.instagram.com/" target="_blank">
+            <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a href="https://www.facebook.com/" target="_blank">
+            <i class="fa-brands fa-facebook-f"></i> Facebook
+        </a>
+        <a href="https://www.youtube.com/" target="_blank">
+            <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+    </div>
+</div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Shaheen Boutique. All rights reserved.</p>
+    </div>
+</footer>
+<a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const animatedItems = document.querySelectorAll(".animate");
+
+    function showOnScroll() {
+        animatedItems.forEach(item => {
+            const itemTop = item.getBoundingClientRect().top;
+            const triggerPoint = window.innerHeight - 80;
+
+            if (itemTop < triggerPoint) {
+                item.classList.add("show");
+            }
+        });
+    }
+
+    showOnScroll();
+    window.addEventListener("scroll", showOnScroll);
+});
+</script>
+</body>
+</html>
